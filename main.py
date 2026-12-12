@@ -1,19 +1,21 @@
-"""Writes the works-on-my-machine excuse to the output entry file."""
+"""Write the Works on My Machine excuse line to the output directory."""
 
 import os
+from pathlib import Path
 
-LINE = (
-    "It works on my machine: I'm admin, the flag is on, and my database "
-    "is three rows - test, test2, final_FINAL. At 9:00 a.m. your 40,000 "
-    "users found row four was the whole company, live."
+ENTRY = (
+    "It worked because my Desktop CSV had 12 tidy rows, all named Test; "
+    "at 9:03 production met José, whose address had a comma, and while "
+    "Priya watched, split him into two customers."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    entry_path.write_text(ENTRY + "\n", encoding="utf-8")
+    entry_path.chmod(0o644)
 
 
 if __name__ == "__main__":
